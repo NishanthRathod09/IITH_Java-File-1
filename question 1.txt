@@ -1,0 +1,149 @@
+Question 1
+String and Password Validation with Inheritance
+ 
+Design a base class called StringValidator that encapsulates a string and provides a method to check if the string is a valid email address. The email validation should require the presence of both '@' and '' symbols for the strin to be considered a valid email address.
+ 
+Inherit this class to create a derived class called PasswordValidator that encapsulates a string and provides a method to check if the string is a valid password based on certain criteria. The password validation criteria include having at least 8 characters and containing both letters and digits.
+ 
+Create instances of the StringValidator and PasswordValidator classes with the user provided input and validate both the email address and password using the corresponding methods.
+ 
+Function Descriptions:
+ 
+Implement the StringValidator Class with Constructor, which Initializes the inputString field with the provided string.
+ 
+Define the function is ValidEmail() which Checks if the inputString is a valid email address based on the presence of '@' and '.' symbols. Return true if valid, otherwise false.
+ 
+Declare the PasswordValidator Class and inherit StringValidator class, use Constructor which Inherits the constructor from the StringValidator class.
+ 
+Define the function is Valid Password() which Checks if the inputString is a valid password based on the criteria of having at least 8 characters, including letters
+ 
+ 
+and digits. Return true if valid, otherwise false.
+ 
+You can write your code in the space below the phrase "WRITE YOUR LOGIC HERE.
+ 
+There will be multiple test cases running so the Input and Output should match exactly as provided.
+ 
+Note: You are free to add any other methods or classes as needed.
+ 
+Input Format:
+ 
+The first line is prompted to enter an email address.
+ 
+The second line is prompted to enter a password.
+ 
+Output Format
+ 
+The program should display whether the entered email address and password are valid or invalid.
+ 
+Sample Input:
+ 
+Techademy@gmail.com
+ 
+Tech123SIIHT
+ 
+23
+ 
+Sample Output:
+ 
+15
+ 
+16
+ 
+Valid email address.
+ 
+17
+ 
+Valid password.
+ 
+18
+ 
+Explanation:
+ 
+19
+ 
+20
+ 
+The user enters an email address, "Techademy@gmail.com" which contains both '@' and '.' symbols, satisfying the validation criteria. Therefore, the program outputs "Valid email address."
+ 
+Next, the user enters a password, "Tech123$IIHT" which has more than 8 characters and contains both letters and digits, meeting the validation c for a valid password. The program outputs "Valid password."
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Answer
+import java.util.Scanner;
+ 
+// Base class
+class StringValidator {
+    protected String inputString;
+ 
+    // Constructor
+    public StringValidator(String inputString) {
+        this.inputString = inputString;
+    }
+ 
+    // Method to check if email is valid
+    public boolean isValidEmail() {
+        return inputString.contains("@") && inputString.contains(".");
+    }
+}
+ 
+// Derived class
+class PasswordValidator extends StringValidator {
+ 
+    // Constructor (inherits from StringValidator)
+    public PasswordValidator(String inputString) {
+        super(inputString);
+    }
+ 
+    // Method to check if password is valid
+    public boolean isValidPassword() {
+        if (inputString.length() < 8) {
+            return false;
+        }
+ 
+        boolean hasLetter = false;
+        boolean hasDigit = false;
+ 
+        for (char ch : inputString.toCharArray()) {
+            if (Character.isLetter(ch)) {
+                hasLetter = true;
+            }
+            if (Character.isDigit(ch)) {
+                hasDigit = true;
+            }
+        }
+ 
+        return hasLetter && hasDigit;
+    }
+}
+ 
+// -------- Main Driver Code --------
+public class ValidatorDemo {
+    public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+ 
+        // Input email
+        String email = scanner.nextLine();
+        StringValidator emailValidator = new StringValidator(email);
+ 
+        if (emailValidator.isValidEmail()) {
+            System.out.println("Valid email address.");
+        } else {
+            System.out.println("Invalid email address.");
+        }
+ 
+        // Input password
+        String password = scanner.nextLine();
+        PasswordValidator passwordValidator = new PasswordValidator(password);
+ 
+        if (passwordValidator.isValidPassword()) {
+            System.out.println("Valid password.");
+        } else {
+            System.out.println("Invalid password.");
+        }
+ 
+        scanner.close();
+    }
+}

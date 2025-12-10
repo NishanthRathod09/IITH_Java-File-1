@@ -1,0 +1,147 @@
+Question 2
+Password Validator
+ 
+Write a program that validates a password based on the following rules
+ 
+The password must be at least 8 characters long.
+ 
+The password must contain at least one uppercase letter.
+ 
+The password must contain at least one lowercase letter.
+ 
+The password must contain at least one digit (0-9).
+ 
+The password must contain at least one special character (@, #, $, %, etc.).
+ 
+The program should throw a custom exception (Invalid PasswordException) with an appropriate message if the password does not meet the criteria.
+ 
+Function Description:
+ 
+* You need to define a custom exception class Invalid PasswordException that extends Exception. The constructor of this class should accept a String message parameter and call the superclass constructor u super(message).
+ 
+* In the provided code snippet, complete the implementation of the validatePassword() method to enforce the specified password rules. You can write your code in the space below the phrase "WRITE YOUR LOGIC HERE
+ 
+There will be multiple test cases running so the Input and Output should match exactly as provided.
+ 
+Input Format:
+ 
+The input contains a single line with a string representing the password entered by the user.
+ 
+Output Format:
+ 
+The output should display whether the entered password is valid or not. If it's valid, print "Password is valid." If it's invalid, print "Invalid Password:" followed by the specific error message. For eg.,
+ 
+Invalid Password: Password must be at least 8 characters long.
+ 
+Invalid Password: Password must contain at least one uppercase letter.
+ 
+Invalid Password: Password must contain at least one lowercase letter.
+ 
+Invalid Password: Password must contain at least one digit (0-9).
+ 
+Invafid Password: Password must contain at least one special character (@, #, $, %, etc.).
+ 
+Constraints,
+ 
+The password string can contain alphanumeric characters and special characters
+ 
+Sample Input 1
+ 
+Abed@1234
+ 
+Sample Output1:
+ 
+Password is valid.
+ 
+Explanation 1:
+ 
+The provided password "Abcd@1234" meets all the specified rules, and therefore, the output is "Password is
+ 
+valid
+ 
+Sample Input2:
+ 
+IIHT
+ 
+Sample Output2:
+ 
+Invalid Password: Password must be at least 8 characters long.
+ 
+Explanation2:
+ 
+The provided password "IIHT" does not meet the rule requiring at least 8 characters long. Therefore, the is "Invalid Password: Password must be at least 8 characters long."
+ 
+NOTE:
+ 
+*The output should be same like mentioned in the output format (or) sample output with respected 'whitespace', ':' and '.', If not the testcases will get failed.
+ 
+This is the question 2
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Answer
+import java.util.Scanner;
+ 
+// Custom Exception
+class InvalidPasswordException extends Exception {
+    public InvalidPasswordException(String message) {
+        super(message);
+    }
+}
+ 
+public class PasswordValidator {
+ 
+    private static void validatePassword(String password) throws InvalidPasswordException {
+        // WRITE YOUR LOGIC HERE
+ 
+        if (password.length() < 8) {
+            throw new InvalidPasswordException("Password must be at least 8 characters long.");
+        }
+ 
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        boolean hasDigit = false;
+        boolean hasSpecial = false;
+ 
+        for (char ch : password.toCharArray()) {
+            if (Character.isUpperCase(ch)) {
+                hasUpper = true;
+            } else if (Character.isLowerCase(ch)) {
+                hasLower = true;
+            } else if (Character.isDigit(ch)) {
+                hasDigit = true;
+            } else {
+                hasSpecial = true;
+            }
+        }
+ 
+        if (!hasUpper) {
+            throw new InvalidPasswordException("Password must contain at least one uppercase letter.");
+        }
+        if (!hasLower) {
+            throw new InvalidPasswordException("Password must contain at least one lowercase letter.");
+        }
+        if (!hasDigit) {
+            throw new InvalidPasswordException("Password must contain at least one digit (0-9).");
+        }
+        if (!hasSpecial) {
+            throw new InvalidPasswordException("Password must contain at least one special character (@, #, $, %, etc.).");
+        }
+    }
+ 
+    // Non editable starts here
+    public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+        String password = scanner.nextLine();
+ 
+        try {
+            validatePassword(password);
+            System.out.println("Password is valid.");
+        } catch (InvalidPasswordException e) {
+            System.out.println("Invalid Password: " + e.getMessage());
+        }
+ 
+        scanner.close();
+    }
+    // Non editable ends here
+}

@@ -1,0 +1,205 @@
+Question -3
+Secure Data Handler
+ 
+Develop a class SecureDataHandler that uses encapsulation to protect sensitive data. The class should store data internally in a reversed string format as a simple form of "encryption." is should provide methods for securely adding, updating, retrieving, and deleting entries. The methods should convert data to and from this reversed format when storing or returning it to ensure privacy.
+ 
+Function Description:
+ 
+Implement a SecureDataHandler class with functionalities to add, retrieve, and delete data securely. This class should also includes private methods for encryption and decryption.
+ 
+Attributes:
+ 
+* encryptedData: A string that stores the data in an encrypted form.
+ 
+Methods:
+ 
+* addData(): Encrypts the provided data and stores it.
+ 
+* getData(): Decrypts and returns the stored data. If there is no data the program should output a blank line
+ 
+*deleteData() Clears the stored encrypted data
+ 
+*encrypt(). Encrypts data by reversing the string.
+ 
+decrypt() Decrypts data by reversing the string back
+ 
+You can write your code in the space below the phrase "WRITE YOUR LOGIC HERE There will be multiple test cases running so the input and Output should match exactly as provided.
+ 
+Constraints:
+ 
+The input data to be encrypted can be any string of characters.
+ 
+Input Format:
+ 
+The user will input a choice (integer) representing the action to be performed:
+ 
+1: Add Data
+ 
+2. Get Data
+ 
+3: Delete Data
+ 
+4: Exit
+ 
+Output Format:
+ 
+The program should display appropriate messages based on the user's choice
+ 
+For choice 1 (Add Data)
+ 
+For choice 2 (Get Data): Display the decrypted data.
+ 
+For choice 3 (Delete Data)
+ 
+For choice 4 (Exit): Display a message indicating that the application is exiting.
+ 
+Sample Input 1:
+ 
+7
+ 
+Hello
+ 
+2
+ 
+4
+ 
+Sample Output 1:
+ 
+Hello
+ 
+Exiting application.
+ 
+Explanation 1
+ 
+1 User chooses to add data
+ 
+Hello: User inputs the string 'Hello' to add. The data is encrypted and stored
+ 
+2. User chooses to get data. The program decrypts and returns the data "Hello
+ 
+4. User chooses to exit. The program prints Exiting application, and stops
+ 
+Sample Input 2:
+ 
+Yaksha
+ 
+2
+ 
+3
+ 
+2
+ 
+4
+ 
+Sample Output 2:
+ 
+Yaksha
+ 
+Deleted Successfully.
+ 
+Existing application.
+ 
+Explanation 2
+ 
+t: User chooses to add data
+ 
+Yaksha User inputs the string Yaksha to add. The data is encrypted and stored
+ 
+2. User chooses to get data. The program decrypts and returns the data Yaksha
+ 
+3. User chooses to delete data. The stored encrypted data is cleared, and the program prints Deleted Successfully
+ 
+2. User chooses to get data. No output is displayed after deleting data. Since the data has been deleted, the program outputs a blank line.
+ 
+4. User chooses to exit. The program prints Exiting application. and stops
+ 
+NOTE:
+ 
+*You are free to add any other methods or classes as needed.
+ 
+*Ensure that the data is encrypted before storing and decrypted before displaying else the testcases will get failed.
+ 
+* Each operation, besides the exit, modifies or reveals the internal state but does not provide any outpu unless it's retrieving data.
+
+============================================================================================================================================================
+
+
+Answer
+
+
+import java.util.Scanner;
+ 
+public class SecureDataHandler {
+    private String encryptedData;
+ 
+    public SecureDataHandler() {
+        this.encryptedData = "";
+    }
+ 
+    // WRITE YOUR LOGIC HERE
+ 
+    // Add data (encrypt before storing)
+    public void addData(String data) {
+        this.encryptedData = encrypt(data);
+    }
+ 
+    // Get data (decrypt before returning)
+    public String getData() {
+        if (encryptedData == null || encryptedData.isEmpty()) {
+            return ""; // blank line if no data
+        }
+        return decrypt(encryptedData);
+    }
+ 
+    // Delete data
+    public void deleteData() {
+        this.encryptedData = "";
+    }
+ 
+    // Private encryption (reverse string)
+    private String encrypt(String data) {
+        return new StringBuilder(data).reverse().toString();
+    }
+ 
+    // Private decryption (reverse string back)
+    private String decrypt(String data) {
+        return new StringBuilder(data).reverse().toString();
+    }
+ 
+    // Non editable starts here
+    public static void main(String[] args) {
+        SecureDataHandler handler = new SecureDataHandler();
+Scanner scanner = new Scanner(System.in);
+ 
+        while (true) {
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+ 
+            switch (choice) {
+                case 1:
+                    String data = scanner.nextLine();
+                    handler.addData(data);
+                    break;
+ 
+                case 2:
+                    System.out.println(handler.getData());
+                    break;
+ 
+                case 3:
+                    handler.deleteData();
+                    System.out.println("Deleted Successfully.");
+                    break;
+ 
+                case 4:
+                    System.out.println("Exiting application.");
+                    scanner.close();
+                    return;
+ 
+                default:
+                    System.out.println("Invalid choice. Please enter a valid option.");
+                    return;
+            }
+        }
+    }
+    // Non editable ends here
+}
